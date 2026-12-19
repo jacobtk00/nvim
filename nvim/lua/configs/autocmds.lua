@@ -14,7 +14,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 	command = "setlocal listchars= nonumber norelativenumber nocursorline",
 })
 vim.api.nvim_create_autocmd("TermOpen", {
-	pattern = "",
+	pattern = "*",
 	command = "startinsert",
 })
 

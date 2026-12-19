@@ -2,11 +2,11 @@ local on_attach = function(client, buffer)
 	-- local cap = client.server_capabilities
 	-- client.server_capabilities.semanticTokensProvider = nil
 	-- if client.name == "gopls" then
-	vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-		vim.lsp.handlers.hover, {
-			border = 'single'
-		}
-	)
+	-- vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
+	-- 	vim.lsp.handlers.hover, {
+	-- 		border = 'single'
+	-- 	}
+	-- )
 	local keymaps = {
 		{ "<C-k>",       "<cmd>lua vim.lsp.buf.signature_help()<CR>",                                                                  desc = "Signature Help",       mode = "i" },
 		{ "<leader>a",   group = "Code Action" },
@@ -20,7 +20,7 @@ local on_attach = function(client, buffer)
 		{ "<leader>clr", "<cmd>lua vim.lsp.buf.remove_workspace_folder()<CR>",                                                         desc = "Remove Folder" },
 		{ "<leader>r",   "<cmd>lua vim.lsp.buf.rename()<CR>",                                                                          desc = "Rename" },
 		{ "<leader>xd",  "<cmd>Telescope diagnostics<cr>",                                                                             desc = "Telescope Diagnostics" },
-		{ "K",           "<cmd>lua vim.lsp.buf.hover()<CR>",                                                                           desc = "Hover" },
+		{ "K",           function() vim.lsp.buf.hover({ border = "none" }) end,                                                        desc = "Hover" },
 		{ "[d",          "<cmd>lua vim.diagnostic.jump({ count = -1, float = true })<CR>",                                             desc = "Prev Diagnostic" },
 		{ "[e",          "<cmd>lua vim.diagnostic.jump({ count = -1, float = true, severity = vim.diagnostic.severity.ERROR })<CR>",   desc = "Prev Error" },
 		{ "[w",          "<cmd>lua vim.diagnostic.jump({ count = -1, float = true, severity = vim.diagnostic.severity.WARNING })<CR>", desc = "Prev Warning" },

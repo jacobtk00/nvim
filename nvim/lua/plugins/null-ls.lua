@@ -16,9 +16,8 @@ function M.setup(options)
 			},
 		}),
 		formatting.google_java_format.with({
-			extra_args = {
-				"--aosp",
-			},
+			command = "palantir-java-format",
+			args = { "--palantir", "--skip-reflowing-long-strings", "-" },
 		}),
 		formatting.goimports, -- need to add to path
 		formatting.csharpier,
